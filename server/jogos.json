@@ -46,5 +46,11 @@
     "type": "terror",
     "avaliacao": "95%",
     "preco": 24.50
+  },
+  {
+    "name": "Super Meat Shooter",
+    "type": "shuter",
+    "avaliacao": "34%",
+    "preco": 5.19
   }
 ]
