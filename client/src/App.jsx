@@ -5,7 +5,7 @@ function App() {
   return (
     <main>
       <h1>JACINTO</h1>
-      <h2>Umá loja di qualhidade</h2>
+      <h2>Umá loja di qualhidadi</h2>
       <ul>
         {jogos.map((jogo) => (
           <Jogos
