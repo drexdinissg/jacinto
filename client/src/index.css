@@ -18,6 +18,7 @@ h1 {
   text-align: center;
   font-size: 60px;
   color: white;
+  letter-spacing: 10px;
   margin: 0 0 -1px 0;
   text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.7);
 }
