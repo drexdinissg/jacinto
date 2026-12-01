@@ -1,13 +1,15 @@
-import { useState } from "react";
-
-function Jogos({ name, type, avaliacao }) {
-  const [likes, setLikes] = useState(0);
+function Jogos({ name, type, avaliacao, preco }) {
+  const nota = Number.parseInt(avaliacao, 10);
+  const precoFormatado = new Intl.NumberFormat('pt-PT', {
+    style: 'currency',
+    currency: 'EUR',
+  }).format(Number(preco));
 
   return (
     <li>
-      <b>{name}</b> — {type}, avaliação {avaliacao}
-      {avaliacao >= "70%" && <span className="strong">avaliação positiva</span>}{" "}
-      {avaliacao < "50%" && <span className="strong">avaliação negativa</span>}{" "}
+      <b>{name}</b> — {type}, avaliação {avaliacao} — {precoFormatado}
+      {nota >= 70 && <span className="positive"> — avaliação positiva</span>}
+      {nota < 50 && <span className="negative"> — avaliação negativa</span>}
     </li>
   );
 }
