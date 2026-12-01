@@ -3,11 +3,12 @@ import Jogos from './Jogos.jsx'
 
 function App() {
   return (
-    <main>
-      <header className="banner">
+     <div>
+       <header className="banner">
         <h1>JACINTO</h1>
         <h2>Umá loja di qualhidadi</h2>
       </header>
+    <main>
       <ul>
         {jogos.map((jogo) => (
           <Jogos
@@ -20,6 +21,7 @@ function App() {
         ))}
       </ul>
     </main>
+    </div>
   )
 }
 
