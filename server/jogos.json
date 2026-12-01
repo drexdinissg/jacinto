@@ -3,54 +3,63 @@
     "name": "The Binding of Isaac: Rebirth",
     "type": "Rogue-like",
     "avaliacao": "83%",
-    "preco": 14.99
+    "preco": 14.99,
+    "imagem": "./assets/The Binding of Isaac.PNG"
   },
   {
     "name": "Hearts of Iron IV",
     "type": "Estratégia",
     "avaliacao": "83%",
-    "preco": 49.99
+    "preco": 49.99,
+    "imagem": "./assets/hoi4.PNG"
   },
   {
     "name": "War Thunder",
     "type": "Estratégia",
     "avaliacao": "74%",
-    "preco": 0
+    "preco": 0,
+    "imagem": "./assets/War Thunder.PNG"
   },
   {
     "name": "ULTRAKILL",
     "type": "Ação",
     "avaliacao": "98%",
-    "preco": 21.49
+    "preco": 21.49,
+    "imagem": "./assets/ULTRAKILL.PNG"
   },
   {
     "name": "Dead by Daylight",
     "type": "terror",
     "avaliacao": "79%",
-    "preco": 19.99
+    "preco": 19.99,
+    "imagem": "./assets/dead by daylight.PNG"
   },
   {
     "name": "PEAK",
     "type": "aventura",
     "avaliacao": "95%",
-    "preco": 7.49
+    "preco": 7.49,
+    "imagem": "./assets/PEAK.PNG"
   },
   {
     "name": "Elden Ring",
     "type": "souls-like",
     "avaliacao": "94%",
-    "preco": 59.99
+    "preco": 59.99,
+    "imagem": "./assets/Elden Ring.PNG"
   },
   {
     "name": "In Sound Mind",
     "type": "terror",
     "avaliacao": "95%",
-    "preco": 24.50
+    "preco": 24.50,
+    "imagem": "./assets/In Sound Mind.PNG"
   },
   {
     "name": "Super Meat Shooter",
     "type": "shuter",
     "avaliacao": "34%",
-    "preco": 5.19
+    "preco": 5.19,
+    "imagem": "./assets/Super Meat Shooter.png"
   }
 ]
