@@ -1,0 +1,50 @@
+[
+  {
+    "name": "The Binding of Isaac: Rebirth",
+    "type": "Rogue-like",
+    "avaliacao": "83%",
+    "preco": 14.99
+  },
+  {
+    "name": "Hearts of Iron IV",
+    "type": "Estratégia",
+    "avaliacao": "83%",
+    "preco": 49.99
+  },
+  {
+    "name": "War Thunder",
+    "type": "Estratégia",
+    "avaliacao": "74%",
+    "preco": 0
+  },
+  {
+    "name": "ULTRAKILL",
+    "type": "Ação",
+    "avaliacao": "98%",
+    "preco": 21.49
+  },
+  {
+    "name": "dead by daylight",
+    "type": "terror",
+    "avaliacao": "79%",
+    "preco": 19.99
+  },
+  {
+    "name": "PEAK",
+    "type": "aventura",
+    "avaliacao": "95%",
+    "preco": 7.49
+  },
+  {
+    "name": "Elden Ring",
+    "type": "souls-like",
+    "avaliacao": "94%",
+    "preco": 59.99
+  },
+  {
+    "name": "In Sound Mind",
+    "type": "terror",
+    "avaliacao": "95%",
+    "preco": 24.50
+  }
+]
