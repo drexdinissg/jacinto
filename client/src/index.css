@@ -17,11 +17,13 @@ main {
 h1 {
   text-align: center;
   color: white;
+  text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.7);
 }
 
 h2 {
   text-align: center;
   color: white;
+  text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.7);
 }
 
 .banner {
@@ -31,6 +33,10 @@ h2 {
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
 }
 
 ul {
