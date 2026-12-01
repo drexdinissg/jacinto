@@ -5,7 +5,7 @@ function Jogos({ name, type, avaliacao }) {
 
   return (
     <li>
-      <b>{name}</b> — {type}, ataque {avaliacao}
+      <b>{name}</b> — {type}, avaliação {avaliacao}
       {avaliacao >= "70%" && <span className="strong">avaliação positiva</span>}{" "}
       {avaliacao < "50%" && <span className="strong">avaliação negativa</span>}{" "}
     </li>
