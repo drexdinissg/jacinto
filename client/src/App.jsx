@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { BrowserRouter, Routes, Route, useParams, Link } from 'react-router-dom'
+import { BrowserRouter, Routes, Route, useParams, Link, useNavigate } from 'react-router-dom'
 import jogos from '../../server/jogos.json'
 import Jogos from './jogos.jsx'
 
@@ -15,6 +15,124 @@ function PaginaNaoEncontrada() {
       <h1>404</h1>
       <h4 style={{ textAlign: 'center' }}>jogo não encontrado!</h4>
       <Link to="/"><h4 style={{ textAlign: 'center' }}>VOLTAR AO JACINTO</h4></Link>
+    </main>
+  )
+}
+
+function CriarJogo() {
+  const navigate = useNavigate()
+
+  const [nome, setNome] = useState('')
+  const [tipo, setTipo] = useState('')
+  const [preco, setPreco] = useState('')
+  const [avaliacao, setAvaliacao] = useState('')
+  const [url, setUrl] = useState('')
+  const [imagem, setImagem] = useState('')
+  const [banner, setBanner] = useState('')
+
+  const criarJogo = async (event) => {
+    event.preventDefault()
+
+    const novoJogo = {
+      name: nome,
+      type: tipo,
+      preco: Number(preco),
+      avaliacao: Number(avaliacao),
+      url: url,
+      imagem: imagem,
+      banner: banner
+    }
+
+    try {
+      const resposta = await fetch('http://localhost:3000/api/jogos', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(novoJogo)
+      })
+
+      if (!resposta.ok) {
+        throw new Error('Erro ao criar jogo')
+      }
+
+      alert('Jogo criado com sucesso!')
+      navigate('/')
+    } catch (erro) {
+      alert('Não foi possível criar o jogo.')
+      console.error(erro)
+    }
+  }
+
+  return (
+    <main>
+      <h1>Criar jogo</h1>
+
+      <form onSubmit={criarJogo}>
+        <label>Nome:</label>
+        <input
+          type="text"
+          value={nome}
+          onChange={(event) => setNome(event.target.value)}
+          required
+        />
+
+        <label>Tipo:</label>
+        <input
+          type="text"
+          value={tipo}
+          onChange={(event) => setTipo(event.target.value)}
+          required
+        />
+
+        <label>Preço (€):</label>
+        <input
+          type="number"
+          min="0"
+          step="0.01"
+          value={preco}
+          onChange={(event) => setPreco(event.target.value)}
+          required
+        />
+
+        <label>Avaliação:</label>
+        <input
+          type="number"
+          min="0"
+          max="100"
+          value={avaliacao}
+          onChange={(event) => setAvaliacao(event.target.value)}
+          required
+        />
+
+        <label>URL:</label>
+        <input
+          type="text"
+          value={url}
+          onChange={(event) => setUrl(event.target.value)}
+          required
+        />
+
+        <label>Imagem:</label>
+        <input
+          type="text"
+          value={imagem}
+          onChange={(event) => setImagem(event.target.value)}
+          required
+        />
+
+        <label>Banner:</label>
+        <input
+          type="text"
+          value={banner}
+          onChange={(event) => setBanner(event.target.value)}
+          required
+        />
+
+        <button type="submit">Criar jogo</button>
+      </form>
+
+      <button onClick={() => navigate('/')}>Voltar à loja</button>
     </main>
   )
 }
@@ -45,11 +163,12 @@ function Loja() {
   const [gratis, setGratis] = useState(false)
   const [avaliacaoPositiva, setAvaliacaoPositiva] = useState(false)
   useEffect(() => {
-  fetch("http://localhost:3000/api/cartas")
-    .then((res) => {
-      if (!res.ok) throw new Error("HTTP 404");
-      return res.json();
-    })}, []);
+    fetch("http://localhost:3000/api/cartas")
+      .then((res) => {
+        if (!res.ok) throw new Error("HTTP 404");
+        return res.json();
+      })
+  }, []);
 
   const jogosFiltrados = jogos.filter((jogo) => {
     const genero = tipo === 'todos' || jogo.type === tipo
@@ -83,6 +202,9 @@ function Loja() {
         <h2>Umá loja di qualhidadi</h2>
       </header>
       <main>
+        <Link to="/criar-jogo">
+          <button>Criar jogo</button>
+        </Link>
         <div className="filtrar">
           <label htmlFor="filtrar">Ordenar por:</label>
           <select
@@ -148,6 +270,7 @@ function App() {
         <Route path="/" element={<Loja />} />
         <Route path="/jogo/:url" element={<PaginaJogo />} />
         <Route path="*" element={<PaginaNaoEncontrada />} />
+        <Route path="/criar-jogo" element={<CriarJogo />} />
       </Routes>
     </BrowserRouter>
   )
