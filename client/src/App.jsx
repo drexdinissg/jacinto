@@ -1,3 +1,4 @@
+
 import { useState } from 'react'
 import { BrowserRouter, Routes, Route, useParams } from 'react-router-dom'
 import jogos from '../../server/jogos.json'
@@ -19,9 +20,23 @@ function PaginaJogo() {
   )
 }
 
+
 function Loja() {
   const [ordenacao, setOrdenacao] = useState('avaliacao')
-  const jogosOrdenados = [...jogos].sort((a, b) => {
+  const [tipo, setTipo] = useState('todos')
+  const [gratis, setGratis] = useState(false)
+  const [avaliacaoPositiva, setAvaliacaoPositiva] = useState(false)
+
+  const jogosFiltrados = jogos.filter((jogo) => {
+    const genero = tipo === 'todos' || jogo.type === tipo
+   const gratisFiltro = !gratis || jogo.preco === 0
+    const avaliacao =
+      !avaliacaoPositiva || Number.parseFloat(jogo.avaliacao) >= 70
+
+    return genero && gratisFiltro && avaliacao
+  })
+
+  const jogosOrdenados = [...jogosFiltrados].sort((a, b) => {
     if (ordenacao === 'nome') {
       return a.name.localeCompare(b.name, 'pt')
     }
@@ -55,6 +70,36 @@ function Loja() {
             <option value="nome">Nome (A-Z)</option>
             <option value="preco">Preço</option>
           </select>
+
+          <label htmlFor="tipo">Tipo:</label>
+          <select
+            id="tipo"
+            value={tipo}
+            onChange={(event) => setTipo(event.target.value)}
+          >
+            <option value="todos">Todos</option>
+            {[...new Set(jogos.map((jogo) => jogo.type))].map((type) => (
+              <option key={type} value={type}>{type}</option>
+            ))}
+          </select>
+
+          <label>
+            <input
+              type="checkbox"
+              checked={gratis}
+              onChange={(event) => setGratis(event.target.checked)}
+            />
+            Grátis
+          </label>
+
+          <label>
+            <input
+              type="checkbox"
+              checked={avaliacaoPositiva}
+              onChange={(event) => setAvaliacaoPositiva(event.target.checked)}
+            />
+            Avaliação positiva
+          </label>
         </div>
         <ul>
           {jogosOrdenados.map((jogo) => (
@@ -70,6 +115,7 @@ function Loja() {
     </>
   )
 }
+
 
 function App() {
   return (
