@@ -29,7 +29,7 @@
   {
     "name": "ULTRAKILL",
     "url": "ultrakill",
-    "type": "Ação",
+    "type": "shooter",
     "avaliacao": "98%",
     "preco": 21.49,
     "imagem": "./assets/ULTRAKILL.PNG",
@@ -124,5 +124,50 @@
     "preco": 0,
     "imagem": "./assets/ww.png",
     "banner": "./assets/banners/ww-b.png"
+  },
+  {
+    "name": "Wolfenstein II: The New Colossus",
+    "url": "wolfenstein-ii",
+    "type": "shooter",
+    "avaliacao": "79%",
+    "preco": 29.99,
+    "imagem": "./assets/wolfenstein-ii.png",
+    "banner": "./assets/banners/wii-b.png"
+  },
+  {
+    "name": "Ark: Survival Evolved",
+    "url": "ark-survival-evolved",
+    "type": "Estratégia",
+    "avaliacao": "85%",
+    "preco": 14.79,
+    "imagem": "./assets/ark-survival-evolved.png",
+    "banner": "./assets/banners/ark-b.png"
+  },
+  {
+    "name": "Doom",
+    "url": "doom",
+    "type": "shooter",
+    "avaliacao": "95%",
+    "preco": 19.99,
+    "imagem": "./assets/doom.png",
+    "banner": "./assets/banners/doom-b.png"
+  },
+  {
+    "name": "Resident Evil 7",
+    "url": "resident-evil-7",
+    "type": "terror",
+    "avaliacao": "94%",
+    "preco": 19.99,
+    "imagem": "./assets/re7.png",
+    "banner": "./assets/banners/re7-b.png"
+  },
+  {
+    "name": "Dark Souls III",
+    "url": "dark-souls-iii",
+    "type": "souls-like",
+    "avaliacao": "91%",
+    "preco": 59.99,
+    "imagem": "./assets/ds3.png",
+    "banner": "./assets/banners/ds3-b.png"
   }
 ]
