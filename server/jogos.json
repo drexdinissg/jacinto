@@ -88,5 +88,41 @@
     "preco": 0,
     "imagem": "./assets/Umamusume_Pretty_Derby.png",
     "banner": "./assets/banners/upd-b.PNG"
+  },
+  {
+    "name": "Zenless Zone Zero",
+    "url": "zenless-zone-zero",
+    "type": "gacha",
+    "avaliacao": "90%",
+    "preco": 0,
+    "imagem": "./assets/zzz.png",
+    "banner": "./assets/banners/zzz-b.png"
+  },
+  {
+    "name": "Genshin Impact",
+    "url": "genshin-impact",
+    "type": "gacha",
+    "avaliacao": "92%",
+    "preco": 0,
+    "imagem": "./assets/gi.png",
+    "banner": "./assets/banners/gi-b.png"
+  },
+  {
+    "name": "Honkai: Star Rail",
+    "url": "honkai-star-rail",
+    "type": "gacha",
+    "avaliacao": "94%",
+    "preco": 0,
+    "imagem": "./assets/hsr.png",
+    "banner": "./assets/banners/hsr-b.png"
+  },
+  {
+    "name": "Wuthering Waves",
+    "url": "wuthering-waves",
+    "type": "gacha",
+    "avaliacao": "94%",
+    "preco": 0,
+    "imagem": "./assets/ww.png",
+    "banner": "./assets/banners/ww-b.png"
   }
 ]
