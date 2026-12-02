@@ -71,6 +71,10 @@ li img {
   display: block;
 }
 
+li:hover {
+  transform: translateY(-4px);
+}
+
 .strong {
   color: #555;
 }
