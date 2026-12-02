@@ -72,12 +72,21 @@
     "banner": "./assets/banners/ism-b.png"
   },
   {
-    "name": "Super Meat Shooter 🤮🗑️🤮",
+    "name": "Super Meat Shooter 🤮🗑️",
     "url": "super-meat-shooter",
     "type": "shooter",
     "avaliacao": "34%",
     "preco": 5.19,
     "imagem": "./assets/Super Meat Shooter.png",
     "banner": "./assets/banners/sms-b.png"
+  },
+  {
+    "name": "Umamusume: Pretty Derby",
+    "url": "umamusume-pretty-derby",
+    "type": "gacha",
+    "avaliacao": "93%",
+    "preco": 0,
+    "imagem": "./assets/Umamusume_Pretty_Derby.png",
+    "banner": "./assets/banners/upd-b.PNG"
   }
 ]

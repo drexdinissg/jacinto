@@ -18,6 +18,8 @@ h1 {
   text-align: center;
   font-size: 60px;
   color: white;
+  -webkit-text-stroke: 7px black;
+  paint-order: stroke fill;
   letter-spacing: 10px;
   margin: 0 0 -1px 0;
   text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.7);
@@ -27,6 +29,8 @@ h2,
 h3 {
   text-align: center;
   color: white;
+  -webkit-text-stroke: 7px black;
+  paint-order: stroke fill;
   margin: 0;
   letter-spacing: 7px;
   text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.7);
