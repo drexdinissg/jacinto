@@ -94,6 +94,29 @@ li:hover {
   transform: translateY(-4px);
 }
 
+.cartaoJogo {
+  position: relative;
+}
+
+.botaoRemover {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  width: 36px;
+  height: 36px;
+  padding: 6px;
+  border: 0;
+  border-radius: 6px;
+  background: #8b1e1e;
+  cursor: pointer;
+}
+
+.botaoRemover img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
 .strong {
   color: #555;
 }

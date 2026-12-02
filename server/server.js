@@ -58,7 +58,8 @@ app.post('/api/jogos', (req, res) => {
             avaliacao,
             url: url.trim(),
             imagem: imagem.trim(),
-            banner: banner.trim()
+            banner: banner.trim(),
+            lixo: './assets/lixo.png'
         }
 
         jogos.push(novoJogo)
@@ -73,6 +74,30 @@ app.post('/api/jogos', (req, res) => {
     } catch (erro) {
         console.error(erro)
         res.status(500).json({ erro: 'Erro ao criar jogo' })
+    }
+})
+
+app.delete('/api/jogos/:url', (req, res) => {
+    try {
+        const jogos = JSON.parse(fs.readFileSync(ficheiroJogos, 'utf8'))
+        const indice = jogos.findIndex((jogo) => jogo.url === req.params.url)
+
+        if (indice === -1) {
+            return res.status(404).json({ erro: 'Jogo não encontrado' })
+        }
+
+        jogos.splice(indice, 1)
+
+        fs.writeFileSync(
+            ficheiroJogos,
+            JSON.stringify(jogos, null, 2),
+            'utf8'
+        )
+
+        res.status(204).send()
+    } catch (erro) {
+        console.error(erro)
+        res.status(500).json({ erro: 'Erro ao remover jogo' })
     }
 })
 

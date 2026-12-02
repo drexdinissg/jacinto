@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { BrowserRouter, Routes, Route, useParams, Link, useNavigate } from 'react-router-dom'
-import jogos from '../../server/jogos.json'
+import jogosImportados from '../../server/jogos.json'
 import Jogos from './jogos.jsx'
 
 const imagensBanners = import.meta.glob('./assets/banners/*', {
@@ -40,7 +40,8 @@ function CriarJogo() {
       avaliacao: Number(avaliacao),
       url: url,
       imagem: imagem,
-      banner: banner
+      banner: banner,
+      lixo: './assets/lixo.png'
     }
 
     try {
@@ -66,6 +67,7 @@ function CriarJogo() {
 
   return (
     <main>
+      <div>
       <h1>Criar jogo</h1>
 
       <form onSubmit={criarJogo}>
@@ -133,13 +135,15 @@ function CriarJogo() {
       </form>
 
       <button onClick={() => navigate('/')}>Voltar à loja</button>
+      </div>
     </main>
+    
   )
 }
 
 function PaginaJogo() {
   const { url } = useParams()
-  const jogo = jogos.find((jogo) => jogo.url === url)
+  const jogo = jogosImportados.find((jogo) => jogo.url === url)
   if (!jogo) return <h4 style={{ textAlign: 'center' }}>jogo não encontrado!</h4>
 
   return (
@@ -162,13 +166,36 @@ function Loja() {
   const [tipo, setTipo] = useState('todos')
   const [gratis, setGratis] = useState(false)
   const [avaliacaoPositiva, setAvaliacaoPositiva] = useState(false)
+  const [jogos, setJogos] = useState(jogosImportados)
+
   useEffect(() => {
-    fetch("http://localhost:3000/api/cartas")
-      .then((res) => {
-        if (!res.ok) throw new Error("HTTP 404");
-        return res.json();
+    fetch('http://localhost:3000/api/jogos')
+      .then((resposta) => {
+        if (!resposta.ok) throw new Error('Erro ao carregar jogos')
+        return resposta.json()
       })
-  }, []);
+      .then((jogosDaApi) => setJogos(jogosDaApi))
+      .catch((erro) => console.error(erro))
+  }, [])
+
+  const removerJogo = async (url) => {
+    if (!window.confirm('Tem a certeza que pretende remover este jogo?')) return
+
+    try {
+      const resposta = await fetch(`http://localhost:3000/api/jogos/${encodeURIComponent(url)}`, {
+        method: 'DELETE'
+      })
+
+      if (!resposta.ok) {
+        throw new Error('Erro ao remover jogo')
+      }
+
+      setJogos((jogosAtuais) => jogosAtuais.filter((jogo) => jogo.url !== url))
+    } catch (erro) {
+      console.error(erro)
+      alert('Não foi possível remover o jogo.')
+    }
+  }
 
   const jogosFiltrados = jogos.filter((jogo) => {
     const genero = tipo === 'todos' || jogo.type === tipo
@@ -253,10 +280,13 @@ function Loja() {
               key={jogo.name}
               name={jogo.name}
               imagem={jogo.imagem}
+              lixo={jogo.lixo}
               url={jogo.url}
+              onDelete={removerJogo}
             />
           ))}
         </ul>
+        
       </main>
     </>
   )

@@ -6,7 +6,7 @@ const imagens = import.meta.glob('./assets/*', {
   import: 'default',
 })
 
-function Jogos({ name, imagem, url }) {
+function Jogos({ name, imagem, url, lixo, onDelete }) {
   const nomeArquivo = imagem
     ?.split('/')
     .pop()
@@ -23,12 +23,39 @@ function Jogos({ name, imagem, url }) {
     return nomeImagem === nomeArquivo
   })?.[1]
 
+  const nomeLixo = lixo
+    ?.split('/')
+    .pop()
+    ?.replace(/\.[^.]+$/, '')
+    .toLowerCase()
+
+  const lixoEncontrado = Object.entries(imagens).find(([caminho]) => {
+    const nomeImagem = caminho
+      .split('/')
+      .pop()
+      ?.replace(/\.[^.]+$/, '')
+      .toLowerCase()
+
+    return nomeImagem === nomeLixo
+  })?.[1]
+
   return (
-    <li>
+    <li className="cartaoJogo">
       <Link to={`/jogo/${url}`}>
         {imagemEncontrada && <img src={imagemEncontrada} alt={name} />}
         <b>{name}</b>
       </Link>
+      {lixoEncontrado && (
+        <button
+          className="botaoRemover"
+          type="button"
+          onClick={() => onDelete(url)}
+          aria-label={`Remover ${name}`}
+          title={`Remover ${name}`}
+        >
+          <img src={lixoEncontrado} alt="" />
+        </button>
+      )}
     </li>
   )
 }

@@ -6,7 +6,8 @@
     "avaliacao": "83%",
     "preco": 14.99,
     "imagem": "./assets/The Binding of Isaac.PNG",
-    "banner": "./assets/banners/tboi-b.png"
+    "banner": "./assets/banners/tboi-b.png",
+    "lixo": "./assets/lixo.png"
   },
   {
     "name": "Hearts of Iron IV",
@@ -15,7 +16,8 @@
     "avaliacao": "83%",
     "preco": 49.99,
     "imagem": "./assets/hoi4.PNG",
-    "banner": "./assets/banners/hoi4-b.png"
+    "banner": "./assets/banners/hoi4-b.png",
+    "lixo": "./assets/lixo.png"
   },
   {
     "name": "War Thunder",
@@ -24,7 +26,8 @@
     "avaliacao": "74%",
     "preco": 0,
     "imagem": "./assets/War Thunder.PNG",
-    "banner": "./assets/banners/wt-b.png"
+    "banner": "./assets/banners/wt-b.png",
+    "lixo": "./assets/lixo.png"
   },
   {
     "name": "ULTRAKILL",
@@ -33,7 +36,8 @@
     "avaliacao": "98%",
     "preco": 21.49,
     "imagem": "./assets/ULTRAKILL.PNG",
-    "banner": "./assets/banners/uk-b.png"
+    "banner": "./assets/banners/uk-b.png",
+    "lixo": "./assets/lixo.png"
   },
   {
     "name": "Dead by Daylight",
@@ -42,7 +46,8 @@
     "avaliacao": "79%",
     "preco": 19.99,
     "imagem": "./assets/dead by daylight.PNG",
-    "banner": "./assets/banners/dbd-b.png"
+    "banner": "./assets/banners/dbd-b.png",
+    "lixo": "./assets/lixo.png"
   },
   {
     "name": "PEAK",
@@ -51,7 +56,8 @@
     "avaliacao": "95%",
     "preco": 7.49,
     "imagem": "./assets/PEAK.PNG",
-    "banner": "./assets/banners/peak-b.png"
+    "banner": "./assets/banners/peak-b.png",
+    "lixo": "./assets/lixo.png"
   },
   {
     "name": "Elden Ring",
@@ -60,7 +66,8 @@
     "avaliacao": "94%",
     "preco": 59.99,
     "imagem": "./assets/Elden Ring.PNG",
-    "banner": "./assets/banners/ed-b.png"
+    "banner": "./assets/banners/ed-b.png",
+    "lixo": "./assets/lixo.png"
   },
   {
     "name": "In Sound Mind",
@@ -69,7 +76,8 @@
     "avaliacao": "95%",
     "preco": 24.5,
     "imagem": "./assets/In Sound Mind.PNG",
-    "banner": "./assets/banners/ism-b.png"
+    "banner": "./assets/banners/ism-b.png",
+    "lixo": "./assets/lixo.png"
   },
   {
     "name": "Super Meat Shooter 🤮🗑️",
@@ -78,7 +86,8 @@
     "avaliacao": "34%",
     "preco": 5.19,
     "imagem": "./assets/Super Meat Shooter.png",
-    "banner": "./assets/banners/sms-b.png"
+    "banner": "./assets/banners/sms-b.png",
+    "lixo": "./assets/lixo.png"
   },
   {
     "name": "Umamusume: Pretty Derby",
@@ -87,7 +96,8 @@
     "avaliacao": "93%",
     "preco": 0,
     "imagem": "./assets/Umamusume_Pretty_Derby.png",
-    "banner": "./assets/banners/upd-b.PNG"
+    "banner": "./assets/banners/upd-b.PNG",
+    "lixo": "./assets/lixo.png"
   },
   {
     "name": "Zenless Zone Zero",
@@ -96,7 +106,8 @@
     "avaliacao": "90%",
     "preco": 0,
     "imagem": "./assets/zzz.png",
-    "banner": "./assets/banners/zzz-b.png"
+    "banner": "./assets/banners/zzz-b.png",
+    "lixo": "./assets/lixo.png"
   },
   {
     "name": "Genshin Impact",
@@ -105,7 +116,8 @@
     "avaliacao": "92%",
     "preco": 0,
     "imagem": "./assets/gi.png",
-    "banner": "./assets/banners/gi-b.png"
+    "banner": "./assets/banners/gi-b.png",
+    "lixo": "./assets/lixo.png"
   },
   {
     "name": "Honkai: Star Rail",
@@ -114,7 +126,8 @@
     "avaliacao": "94%",
     "preco": 0,
     "imagem": "./assets/hsr.png",
-    "banner": "./assets/banners/hsr-b.png"
+    "banner": "./assets/banners/hsr-b.png",
+    "lixo": "./assets/lixo.png"
   },
   {
     "name": "Wuthering Waves",
@@ -123,7 +136,8 @@
     "avaliacao": "94%",
     "preco": 0,
     "imagem": "./assets/ww.png",
-    "banner": "./assets/banners/ww-b.png"
+    "banner": "./assets/banners/ww-b.png",
+    "lixo": "./assets/lixo.png"
   },
   {
     "name": "Wolfenstein II: The New Colossus",
@@ -132,7 +146,8 @@
     "avaliacao": "79%",
     "preco": 29.99,
     "imagem": "./assets/wolfenstein-ii.png",
-    "banner": "./assets/banners/wii-b.png"
+    "banner": "./assets/banners/wii-b.png",
+    "lixo": "./assets/lixo.png"
   },
   {
     "name": "Ark: Survival Evolved",
@@ -141,7 +156,8 @@
     "avaliacao": "85%",
     "preco": 14.79,
     "imagem": "./assets/ark-survival-evolved.png",
-    "banner": "./assets/banners/ark-b.png"
+    "banner": "./assets/banners/ark-b.png",
+    "lixo": "./assets/lixo.png"
   },
   {
     "name": "Doom",
@@ -150,7 +166,8 @@
     "avaliacao": "95%",
     "preco": 19.99,
     "imagem": "./assets/doom.png",
-    "banner": "./assets/banners/doom-b.png"
+    "banner": "./assets/banners/doom-b.png",
+    "lixo": "./assets/lixo.png"
   },
   {
     "name": "Resident Evil 7",
@@ -159,7 +176,8 @@
     "avaliacao": "94%",
     "preco": 19.99,
     "imagem": "./assets/re7.png",
-    "banner": "./assets/banners/re7-b.png"
+    "banner": "./assets/banners/re7-b.png",
+    "lixo": "./assets/lixo.png"
   },
   {
     "name": "Dark Souls III",
@@ -168,6 +186,7 @@
     "avaliacao": "91%",
     "preco": 59.99,
     "imagem": "./assets/ds3.png",
-    "banner": "./assets/banners/ds3-b.png"
+    "banner": "./assets/banners/ds3-b.png",
+    "lixo": "./assets/lixo.png"
   }
 ]
