@@ -72,6 +72,14 @@ li img {
   display: block;
 }
 
+li a {
+  color: inherit;
+  text-decoration: none;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
 li b {
   padding: 12px;
   font-size: 18px;

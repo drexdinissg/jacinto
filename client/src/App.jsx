@@ -1,9 +1,23 @@
+import { BrowserRouter, Routes, Route, useParams } from 'react-router-dom'
 import jogos from '../../server/jogos.json'
 import Jogos from './Jogos.jsx'
 
-function App() {
+function PaginaJogo() {
+  const { url } = useParams()
+  const jogo = jogos.find((jogo) => jogo.url === url)
+
+  if (!jogo) return <h2>Jogo não encontrado</h2>
+
   return (
-    <div>
+    <main>
+      <h1>{jogo.name}</h1>
+    </main>
+  )
+}
+
+function Loja() {
+  return (
+    <>
       <header className="banner">
         <h1>JACINTO</h1>
         <h2>Umá loja di qualhidadi</h2>
@@ -14,15 +28,24 @@ function App() {
             <Jogos
               key={jogo.name}
               name={jogo.name}
-              type={jogo.type}
-              avaliacao={jogo.avaliacao}
-              preco={jogo.preco}
               imagem={jogo.imagem}
+              url={jogo.url}
             />
           ))}
         </ul>
       </main>
-    </div>
+    </>
+  )
+}
+
+function App() {
+  return (
+    <BrowserRouter>
+      <Routes>
+        <Route path="/" element={<Loja />} />
+        <Route path="/jogo/:url" element={<PaginaJogo />} />
+      </Routes>
+    </BrowserRouter>
   )
 }
 
