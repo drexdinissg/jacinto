@@ -11,7 +11,10 @@ function PaginaJogo() {
 
   return (
     <main>
+      <img src={jogo.imagem} alt={jogo.name} />
       <h1>{jogo.name}</h1>
+      <h2>{jogo.type}</h2>
+      <h3>{jogo.preco}€ avaliação {jogo.avaliacao}</h3>
     </main>
   )
 }
