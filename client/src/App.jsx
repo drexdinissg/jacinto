@@ -8,7 +8,6 @@ const imagensBanners = import.meta.glob('./assets/banners/*', {
   query: '?url',
   import: 'default',
 })
-
 function PaginaJogo() {
   const { url } = useParams()
   const jogo = jogos.find((jogo) => jogo.url === url)
@@ -16,11 +15,15 @@ function PaginaJogo() {
   if (!jogo) return <h2>Jogo não encontrado</h2>
 
   return (
-    <main>
-      <img src={imagensBanners[jogo.banner]} alt={jogo.name} />
-      <h1>{jogo.name}</h1>
-      <h2>{jogo.type}</h2>
-      <h3>{jogo.preco}€ | avaliação {jogo.avaliacao}</h3>
+    <main className="paginaJogo">
+      <div
+        className="bannerJogo"
+        style={{ backgroundImage: `url(${imagensBanners[jogo.banner]})` }}
+      >
+        <h1>{jogo.name}</h1>
+        <h2>{jogo.type}</h2>
+        <h3>{jogo.preco}€ | avaliação {jogo.avaliacao}</h3>
+      </div>
     </main>
   )
 }
@@ -59,7 +62,7 @@ function Loja() {
 
   return (
     <>
-      <header className="banner">
+      <header className="bannerP">
         <h1>JACINTO</h1>
         <h2>Umá loja di qualhidadi</h2>
       </header>
