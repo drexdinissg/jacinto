@@ -5,7 +5,8 @@
     "type": "Rogue-like",
     "avaliacao": "83%",
     "preco": 14.99,
-    "imagem": "./assets/The Binding of Isaac.PNG"
+    "imagem": "./assets/The Binding of Isaac.PNG",
+    "banner": "./assets/banners/tboi-b.png"
   },
   {
     "name": "Hearts of Iron IV",
@@ -13,7 +14,8 @@
     "type": "Estratégia",
     "avaliacao": "83%",
     "preco": 49.99,
-    "imagem": "./assets/hoi4.PNG"
+    "imagem": "./assets/hoi4.PNG",
+    "banner": "./assets/banners/hoi4-b.png"
   },
   {
     "name": "War Thunder",
@@ -21,7 +23,8 @@
     "type": "Estratégia",
     "avaliacao": "74%",
     "preco": 0,
-    "imagem": "./assets/War Thunder.PNG"
+    "imagem": "./assets/War Thunder.PNG",
+    "banner": "./assets/banners/wt-b.png"
   },
   {
     "name": "ULTRAKILL",
@@ -29,7 +32,8 @@
     "type": "Ação",
     "avaliacao": "98%",
     "preco": 21.49,
-    "imagem": "./assets/ULTRAKILL.PNG"
+    "imagem": "./assets/ULTRAKILL.PNG",
+    "banner": "./assets/banners/uk-b.png"
   },
   {
     "name": "Dead by Daylight",
@@ -37,7 +41,8 @@
     "type": "terror",
     "avaliacao": "79%",
     "preco": 19.99,
-    "imagem": "./assets/dead by daylight.PNG"
+    "imagem": "./assets/dead by daylight.PNG",
+    "banner": "./assets/banners/dbd-b.png"
   },
   {
     "name": "PEAK",
@@ -45,7 +50,8 @@
     "type": "aventura",
     "avaliacao": "95%",
     "preco": 7.49,
-    "imagem": "./assets/PEAK.PNG"
+    "imagem": "./assets/PEAK.PNG",
+    "banner": "./assets/banners/peak-b.png"
   },
   {
     "name": "Elden Ring",
@@ -53,7 +59,8 @@
     "type": "souls-like",
     "avaliacao": "94%",
     "preco": 59.99,
-    "imagem": "./assets/Elden Ring.PNG"
+    "imagem": "./assets/Elden Ring.PNG",
+    "banner": "./assets/banners/ed-b.png"
   },
   {
     "name": "In Sound Mind",
@@ -61,7 +68,8 @@
     "type": "terror",
     "avaliacao": "95%",
     "preco": 24.50,
-    "imagem": "./assets/In Sound Mind.PNG"
+    "imagem": "./assets/In Sound Mind.PNG",
+    "banner": "./assets/banners/ism-b.png"
   },
   {
     "name": "Super Meat Shooter 🤮🗑️🤮",
@@ -69,6 +77,7 @@
     "type": "shooter",
     "avaliacao": "34%",
     "preco": 5.19,
-    "imagem": "./assets/Super Meat Shooter.png"
+    "imagem": "./assets/Super Meat Shooter.png",
+    "banner": "./assets/banners/sms-b.png"
   }
 ]

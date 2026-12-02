@@ -1,8 +1,13 @@
-
 import { useState } from 'react'
 import { BrowserRouter, Routes, Route, useParams } from 'react-router-dom'
 import jogos from '../../server/jogos.json'
 import Jogos from './jogos.jsx'
+
+const imagensBanners = import.meta.glob('./assets/banners/*', {
+  eager: true,
+  query: '?url',
+  import: 'default',
+})
 
 function PaginaJogo() {
   const { url } = useParams()
@@ -12,10 +17,10 @@ function PaginaJogo() {
 
   return (
     <main>
-      <img src={jogo.imagem} alt={jogo.name} />
+      <img src={imagensBanners[jogo.banner]} alt={jogo.name} />
       <h1>{jogo.name}</h1>
       <h2>{jogo.type}</h2>
-      <h3>{jogo.preco}€ avaliação {jogo.avaliacao}</h3>
+      <h3>{jogo.preco}€ | avaliação {jogo.avaliacao}</h3>
     </main>
   )
 }
@@ -29,7 +34,7 @@ function Loja() {
 
   const jogosFiltrados = jogos.filter((jogo) => {
     const genero = tipo === 'todos' || jogo.type === tipo
-   const gratisFiltro = !gratis || jogo.preco === 0
+    const gratisFiltro = !gratis || jogo.preco === 0
     const avaliacao =
       !avaliacaoPositiva || Number.parseFloat(jogo.avaliacao) >= 70
 
