@@ -1,5 +1,5 @@
-import { useState } from 'react'
-import { BrowserRouter, Routes, Route, useParams } from 'react-router-dom'
+import { useEffect, useState } from 'react'
+import { BrowserRouter, Routes, Route, useParams, Link } from 'react-router-dom'
 import jogos from '../../server/jogos.json'
 import Jogos from './jogos.jsx'
 
@@ -8,11 +8,21 @@ const imagensBanners = import.meta.glob('./assets/banners/*', {
   query: '?url',
   import: 'default',
 })
+
+function PaginaNaoEncontrada() {
+  return (
+    <main>
+      <h1>404</h1>
+      <h4 style={{ textAlign: 'center' }}>jogo não encontrado!</h4>
+      <Link to="/"><h4 style={{ textAlign: 'center' }}>VOLTAR AO JACINTO</h4></Link>
+    </main>
+  )
+}
+
 function PaginaJogo() {
   const { url } = useParams()
   const jogo = jogos.find((jogo) => jogo.url === url)
-
-  if (!jogo) return <h2>Jogo não encontrado</h2>
+  if (!jogo) return <h4 style={{ textAlign: 'center' }}>jogo não encontrado!</h4>
 
   return (
     <main className="paginaJogo">
@@ -34,6 +44,12 @@ function Loja() {
   const [tipo, setTipo] = useState('todos')
   const [gratis, setGratis] = useState(false)
   const [avaliacaoPositiva, setAvaliacaoPositiva] = useState(false)
+  useEffect(() => {
+  fetch("http://localhost:3000/api/cartas")
+    .then((res) => {
+      if (!res.ok) throw new Error("HTTP 404");
+      return res.json();
+    })}, []);
 
   const jogosFiltrados = jogos.filter((jogo) => {
     const genero = tipo === 'todos' || jogo.type === tipo
@@ -131,6 +147,7 @@ function App() {
       <Routes>
         <Route path="/" element={<Loja />} />
         <Route path="/jogo/:url" element={<PaginaJogo />} />
+        <Route path="*" element={<PaginaNaoEncontrada />} />
       </Routes>
     </BrowserRouter>
   )
