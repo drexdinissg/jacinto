@@ -1,6 +1,7 @@
+import { useState } from 'react'
 import { BrowserRouter, Routes, Route, useParams } from 'react-router-dom'
 import jogos from '../../server/jogos.json'
-import Jogos from './Jogos.jsx'
+import Jogos from './jogos.jsx'
 
 function PaginaJogo() {
   const { url } = useParams()
@@ -16,6 +17,23 @@ function PaginaJogo() {
 }
 
 function Loja() {
+  const [ordenacao, setOrdenacao] = useState('avaliacao')
+  const jogosOrdenados = [...jogos].sort((a, b) => {
+    if (ordenacao === 'nome') {
+      return a.name.localeCompare(b.name, 'pt')
+    }
+
+    if (ordenacao === 'avaliacao') {
+      return Number.parseFloat(b.avaliacao) - Number.parseFloat(a.avaliacao)
+    }
+
+    if (ordenacao === 'preco') {
+      return a.preco - b.preco
+    }
+
+    return 0
+  })
+
   return (
     <>
       <header className="banner">
@@ -23,8 +41,20 @@ function Loja() {
         <h2>Umá loja di qualhidadi</h2>
       </header>
       <main>
+        <div className="filtrar">
+          <label htmlFor="filtrar">Ordenar por:</label>
+          <select
+            id="filtrar"
+            value={ordenacao}
+            onChange={(event) => setOrdenacao(event.target.value)}
+          >
+            <option value="avaliacao">Avaliações (100 - 0)</option>
+            <option value="nome">Nome (A-Z)</option>
+            <option value="preco">Preço</option>
+          </select>
+        </div>
         <ul>
-          {jogos.map((jogo) => (
+          {jogosOrdenados.map((jogo) => (
             <Jogos
               key={jogo.name}
               name={jogo.name}

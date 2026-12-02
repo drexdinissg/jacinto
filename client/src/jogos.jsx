@@ -6,22 +6,31 @@ const imagens = import.meta.glob('./assets/*', {
   import: 'default',
 })
 
-function PaginaJogo() {
-  const { url } = useParams()
+function Jogos({ name, imagem, url }) {
+  const nomeArquivo = imagem
+    ?.split('/')
+    .pop()
+    ?.replace(/\.[^.]+$/, '')
+    .toLowerCase()
 
-  console.log('URL recebido:', url)
-  console.log('Jogos:', jogos)
+  const imagemEncontrada = Object.entries(imagens).find(([caminho]) => {
+    const nomeImagem = caminho
+      .split('/')
+      .pop()
+      ?.replace(/\.[^.]+$/, '')
+      .toLowerCase()
 
-  const jogo = jogos.find((jogo) => jogo.url === url)
-
-  console.log('Jogo encontrado:', jogo)
-
-  if (!jogo) return <h2>Jogo não encontrado</h2>
+    return nomeImagem === nomeArquivo
+  })?.[1]
 
   return (
-    <main>
-      <h1>{jogo.name}</h1>
-    </main>
+    <li>
+      <Link to={`/jogo/${url}`}>
+        {imagemEncontrada && <img src={imagemEncontrada} alt={name} />}
+        <b>{name}</b>
+      </Link>
+    </li>
   )
 }
+
 export default Jogos
