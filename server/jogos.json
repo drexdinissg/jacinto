@@ -188,6 +188,26 @@
     "imagem": "./assets/ds3.png",
     "banner": "./assets/banners/ds3-b.png",
     "lixo": "./assets/lixo.png"
+  },
+  {
+    "name": "Outlast Trials",
+    "type": "terror",
+    "preco": 38.99,
+    "avaliacao": 94,
+    "url": "outlast-trials",
+    "imagem": "src/trials.png",
+    "banner": "./assets/banners/ot-b.png",
+    "lixo": "./assets/lixo.png"
+  },
+  {
+    "name": "Shadow of the Tomb Raider",
+    "type": "aventura",
+    "preco": 39.99,
+    "avaliacao": 80,
+    "url": "shadow-of-the-tomb-raider",
+    "imagem": "src/sottr.png",
+    "banner": "./assets/banners/sottr-b.png",
+    "lixo": "./assets/lixo.png"
   }
   ,
   {
