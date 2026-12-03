@@ -208,8 +208,7 @@
     "imagem": "src/sottr.png",
     "banner": "./assets/banners/sottr-b.png",
     "lixo": "./assets/lixo.png"
-  }
-  ,
+  },
   {
     "name": "Dark Souls II",
     "url": "dark-souls-ii",

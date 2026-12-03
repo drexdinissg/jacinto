@@ -25,7 +25,7 @@ Projeto final do Módulo 5 de RC: uma coleção de **jogos** com um server Expre
 - Ordenação da lista: por avaliação, nome (A-Z) e preço.
 
 ### Feito pelos dois
-- O CSS (`client/src/index.css`).
+- O CSS(maioria Dinis) (`client/src/index.css`).
 - O `server/server.js` (base do Express, `GET /api/jogos`, leitura e gravação do `jogos.json`).
 - Os jogos do `server/jogos.json`: primeiro adicionados à mão e, mais tarde, pelo próprio site.
 - A página de cada jogo (`PaginaJogo`, rota `/jogo/:url`) com o banner.
@@ -187,22 +187,22 @@ O Afonso fez o apagar jogos. Cada cartão tem um botão com o ícone do lixo que
 
 ### Revisão da feature B (Afonso), por Dinis Gonçalves
 
-_Santos, tens de comentar aqui algo bom e algo a melhorar sobre alguma das funções que fiz_ (AQUI)
+O senhor Dinis fez os filtros da loja. no topo antes dos jogos tem os filtros junto com o botão de criar jogo e de ordenar usando uma label para o tipo e checkboxes para ver se o jogo é grátis ou se está com avaliações positivas. os filtros estão localizados em labels cada um dos filtros em cada label os labels estão licalizados no returne da function loja no App.jsx sendo que as funções funcionão como esperada, o filtro tipo vai boscar o tipo do jogo descrito no jogos.json e se for um tipo novo adiciona aos tipos da tabela, a checkbox Grátis verifica no jogos.json se o jogo tem um custo acinalado como 0 e se sim deixa visivel se não tira do catálogo, a checkbox avaliação positiva verifica se o jogo tem uma clacificação de pelomenos 70 (clacificação usada pela steam para mostrar que o jogo é bom) apartir do jogos.json. O que eu mudaria: onestamente eu não acho que aja algo para mudar nessa função e mesmo se achasse teria falado com antecedencia ao meu colega para chegar-mos a uma conclusão do resultado final.
 
 ## 5. Registo da semana
 
 | Dia | Quem | O que fez | O que bloqueou e como se resolveu |
 |---|---|---|---|
 | Dia 1 | Dinis | Criação do Repositório, Instalação das Ferramentas, Estilização inicial e organização | Nada no geral porque era apenas a estilização |
-| Dia 1 | Afonso | Página Principal, Bases, Imagens e organização | (AQUI) |
+| Dia 1 | Afonso | Página Principal, Bases, Imagens e organização | não tive problemas significativos nessa parte do progeto |
 | Dia 2 | Dinis | Estilização, Página dos jogos, Filtros, Adição de Jogos e Criação de Jogos | Na página principal o carregamento das imagens estava bloqueado porque o Vite não reconhecia diretamente os caminhos guardados no JSON, tendo sido resolvido através de um import.meta.glob() para importar e gerar os URLs das imagens automaticamente. |
-| Dia 2 | Afonso | Adição de jogos, Adição de Emojis, Estilização, Página 404 e Delete | (AQUI) |
+| Dia 2 | Afonso | Adição de jogos, Adição de Emojis, Estilização, Página 404 e Delete | tive problemas na adição da imagem do lixo mas o meu colega Dins ajudou-me a resolver | tive problemas na página 404 mas fui ver a fixas anteriores como resolver | A unica coisa que eu fiz na estilização desse dia foi umas alterações pequenas que decorresem problemas | |
 | Dia 3 | Dinis | Adição de jogos, melhorias nas imagens e README | Nada no geral |
-| Dia 3 | Afonso | Adição de jogos, Estilização e README | (AQUI) |
+| Dia 3 | Afonso | Adição de jogos, Estilização e README | estava a ter duvidas do que faltava eu fazer no README mas liguei ao Dinis e ele esclareceu-me as duvidas |
 
 
 ## Uso de IA
 
 - Dinis Gonçalves: Usei IA para me ajudar a interpretar alguns códigos do meu colega para não destruir o código, organizar-me e para me ajudar a implementar o server.js no final, já que começamos sem server.js, começamos por apenas utilizar as ferramentas do VITE. Também no final pedi ajuda na estilização dos botões e filtros. Também para correção de um bug que estava a acontecer nos filtros e para a estrutura do readme para deixar bonito.
 
-- Afonso Santos: Diz onde usaste IA (AQUI)
+- Afonso Santos: Usei IA para esplicar-me que erros que eu estava a cumeter e como corrigir, muintas vezes quando estava sem vontade de procurar pedia ajuda para a IA dizer onde estava a parte que eu cria editar (cheguei a pedir ajuda para me orientar a como fazer sertas coisas na parte da estilização mas a IA mustrou que não dava para fazer o que eu cria de forma facil por isso descartei a ideia) tambem cheguei a pedir infurmações de como se fazia sertas coisas que eu não me lembrava.
