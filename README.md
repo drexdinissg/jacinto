@@ -1,19 +1,208 @@
-# React + Vite
+# JACINTO — Umá loja di qualhidadi
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Projeto final do Módulo 5 de RC: uma coleção de **jogos** com um server Express que expõe uma API e uma app React (Vite) que a utiliza.
 
-Currently, two official plugins are available:
+## 1. Tema, grupo e features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+**Turma:** TGPSI24-T
 
-## React Compiler
+**Tema:** loja de jogos inspirada na Steam. Cada jogo tem um nome, um género (campo de escolha), um preço e uma avaliação (números), e um `url` que o identifica.
 
-The React Compiler is enabled on this template. See [this documentation](https://react.dev/learn/react-compiler) for more information.
+| Aluno | Nº | Feature | Foco |
+|---|---|---|---|
+| Dinis Gonçalves | 2224087 | **A · Acrescentar** e filtros | Frontend |
+| Afonso Santos | 2224081 | **B · Apagar**, página principal e ordenação | Backend |
 
-Note: This will impact Vite dev & build performances.
-You can also try [the experimental native React Compiler support in plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md#rust-react-compiler) by using `compiler: true` in the plugin options instead of using the Babel plugin.
+### Dinis Gonçalves — Feature A
+- Rota `POST /api/jogos` no `server/server.js`, com a validação dos dados.
+- Página de criar jogos (`CriarJogo` em `client/src/App.jsx`, rota `/criar-jogo`).
+- Filtros da loja: «Grátis», género (tipo) e «Avaliação positiva» (≥ 70).
 
-## Expanding the ESLint configuration
+### Afonso Santos — Feature B
+- Rota `DELETE /api/jogos/:url` no `server/server.js`.
+- Botão de apagar no cartão do jogo (`client/src/jogos.jsx`, prop `onDelete`) e a função `removerJogo` em `App.jsx`.
+- Página principal (`Loja` em `App.jsx`): cabeçalho, lista de jogos e cartões.
+- Ordenação da lista: por avaliação, nome (A-Z) e preço.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+### Feito pelos dois
+- O CSS (`client/src/index.css`).
+- O `server/server.js` (base do Express, `GET /api/jogos`, leitura e gravação do `jogos.json`).
+- Os jogos do `server/jogos.json`: primeiro adicionados à mão e, mais tarde, pelo próprio site.
+- A página de cada jogo (`PaginaJogo`, rota `/jogo/:url`) com o banner.
+
+## 2. Como pôr a app a correr
+
+Requisitos: [Node.js](https://nodejs.org/) 18 ou superior e Git.
+
+```bash
+git clone <url-do-repositorio>
+cd <pasta-do-repositorio>
+```
+
+São precisos dois terminais, um para o server e outro para o client.
+
+**Terminal 1 — server (porta 3000)**
+
+```bash
+cd server
+npm install
+node server.js
+```
+
+(`npm start` faz o mesmo.)
+
+Deve aparecer `Servidor ativo em http://localhost:3000`.
+
+**Terminal 2 — client (Vite)**
+
+```bash
+cd client
+npm install
+npm run dev
+```
+
+Abra o endereço que o Vite mostra (normalmente `http://localhost:5173`).
+
+O server tem que estar a correr antes de abrir a app; se não estiver, a lista mostra os jogos do ficheiro importado mas não é possível criar nem apagar pois para isso é necessário o server.js ligado.
+
+### Estrutura
+
+```
+.
+├── README.md
+├── server/
+│   ├── server.js        # API Express
+│   ├── jogos.json       # "base de dados" (lida e gravada pelo server)
+│   └── package.json
+└── client/
+    ├── index.html
+    ├── vite.config.js
+    └── src/
+        ├── main.jsx
+        ├── App.jsx      # rotas, loja, filtros, formulário de criar, página do jogo
+        ├── jogos.jsx    # cartão de um jogo (imagem, nome, botão de apagar)
+        ├── index.css
+        └── assets/      # capas, banners/ e lixo.png
+```
+
+## 3. API (contrato)
+
+Base: `http://localhost:3000/api`
+
+Os dados ficam em `server/jogos.json`. O server lê o ficheiro em cada pedido e reescreve-o depois de cada `POST` ou `DELETE`, por isso as alterações mantêm-se depois de reiniciar o server.
+
+### Formato de um jogo
+
+```json
+{
+  "name": "ULTRAKILL",
+  "url": "ultrakill",
+  "type": "shooter",
+  "avaliacao": 98,
+  "preco": 21.49,
+  "imagem": "./assets/ULTRAKILL.PNG",
+  "banner": "./assets/banners/uk-b.png",
+  "lixo": "./assets/lixo.png"
+}
+```
+
+| Campo | Tipo | Descrição |
+|---|---|---|
+| `name` | texto | Nome do jogo (obrigatório) |
+| `url` | texto | Identificador único, usado no endereço `/jogo/:url`, no `DELETE` e como referência do item (obrigatório, não pode repetir) |
+| `type` | texto | Género — é o campo de escolha usado no filtro (obrigatório) |
+| `preco` | número | Preço em euros, `≥ 0` (0 = grátis) |
+| `avaliacao` | número | Avaliação de 0 a 100 |
+| `imagem` | texto | Caminho da capa em `client/src/assets/` |
+| `banner` | texto | Caminho do banner em `client/src/assets/banners/` |
+| `lixo` | texto | Ícone do botão de apagar; o server põe sempre `./assets/lixo.png` |
+
+> O identificador do item é o `url` (em vez de um `id` numérico). É escolhido por quem cria o jogo e o server recusa repetidos.
+
+### `GET /api/jogos`
+
+Devolve a lista de todos os jogos.
+
+| Status | Corpo |
+|---|---|
+| `200 OK` | array de jogos |
+| `500 Internal Server Error` | `{ "erro": "Erro ao carregar jogos" }` |
+
+### `POST /api/jogos`
+
+Cria um jogo novo. Corpo em JSON (`Content-Type: application/json`):
+
+```json
+{
+  "name": "Hollow Knight",
+  "type": "aventura",
+  "preco": 14.79,
+  "avaliacao": 97,
+  "url": "hollow-knight",
+  "imagem": "./assets/hollow-knight.png",
+  "banner": "./assets/banners/hk-b.png"
+}
+```
+
+Validação no server:
+- `name`, `type`, `url`, `imagem` e `banner` são obrigatórios e têm de ser texto;
+- `preco` e `avaliacao` são obrigatórios e têm de ser números;
+- `preco ≥ 0` e `0 ≤ avaliacao ≤ 100`;
+- o `url` não pode já existir.
+
+Os campos de texto são guardados sem espaços no início e no fim (`trim`).
+
+| Status | Quando | Corpo |
+|---|---|---|
+| `201 Created` | jogo criado e gravado | o jogo criado (mesmo formato do `GET`) |
+| `400 Bad Request` | falta um campo | `{ "erro": "Preenche todos os campos" }` |
+| `400 Bad Request` | tipo ou valor inválido | `{ "erro": "Dados inválidos" }` |
+| `409 Conflict` | o `url` já existe | `{ "erro": "Este URL já existe" }` |
+| `500 Internal Server Error` | erro ao ler/gravar | `{ "erro": "Erro ao criar jogo" }` |
+
+### `DELETE /api/jogos/:url`
+
+Apaga o jogo com esse `url`. O client envia o valor com `encodeURIComponent`.
+
+| Status | Quando | Corpo |
+|---|---|---|
+| `204 No Content` | jogo apagado e ficheiro gravado | vazio |
+| `404 Not Found` | não existe jogo com esse `url` | `{ "erro": "Jogo não encontrado" }` |
+| `500 Internal Server Error` | erro ao ler/gravar | `{ "erro": "Erro ao remover jogo" }` |
+
+### Rotas do client
+
+| Caminho | Página |
+|---|---|
+| `/` | Loja: lista, ordenação (avaliação, nome, preço), filtro por tipo, «Grátis», «Avaliação positiva» (≥ 70) |
+| `/criar-jogo` | Formulário para criar um jogo |
+| `/jogo/:url` | Página de um jogo com o banner |
+| qualquer outro | 404 — «jogo não encontrado!» |
+
+## 4. Revisão do colega
+
+### Revisão da feature A (Dinis), por Afonso Santos
+
+O Afonso fez o apagar jogos. Cada cartão tem um botão com o ícone do lixo que chama onDelete(url). Isso vai à função removerJogo no App.jsx, que pede confirmação e faz um fetch com DELETE para /api/jogos/:url. No server, a rota procura o jogo pelo url com findIndex, tira-o com splice, grava o jogos.json e responde 204. Se não existir, responde 404. Uma coisa bem feita é que o jogo só sai da lista depois de o server confirmar, por isso a página nunca mostra uma coisa diferente do ficheiro. O que eu mudava era o erro: aparece num alert e não mostra a mensagem que vem do server. Ficava melhor numa mensagem na própria página.
+
+### Revisão da feature B (Afonso), por Dinis Gonçalves
+
+_Santos, tens de comentar aqui algo bom e algo a melhorar sobre alguma das funções que fiz_
+
+## 5. Registo da semana
+
+| Dia | Quem | O que fez | O que bloqueou e como se resolveu |
+|---|---|---|---|
+| Dia 1 | Dinis | Criação do Repositório, Instalação das Ferramentas, Estilização inicial e organização | |
+| Dia 1 | Afonso | Página Principal, Bases, Imagens e organização | |
+| Dia 2 | Dinis | Estilização, Página dos jogos, Filtros, Adição de Jogos e Criação de Jogos | |
+| Dia 2 | Afonso | Adição de jogos, Adição de Emojis, Estilização, Página 404 e Delete | |
+| Dia 3 | Dinis | Adição de jogos, melhorias nas imagens e README | |
+| Dia 3 | Afonso | Adição de jogos, Estilização e README | |
+
+
+## Uso de IA
+
+- Dinis Gonçalves: Usei IA para me ajudar a interpretar alguns códigos do meu colega para não destruir o código, organizar-me e para me ajudar a implementar o server.js no final, já que começamos sem server.js, começamos por apenas utilizar as ferramentas do VITE. Também no final pedi ajuda na estilização dos botões e filtros. Também para correção de um bug que estava a acontecer nos filtros.
+
+- Afonso Santos: Diz onde usaste IA
