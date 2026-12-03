@@ -187,22 +187,22 @@ O Afonso fez o apagar jogos. Cada cartão tem um botão com o ícone do lixo que
 
 ### Revisão da feature B (Afonso), por Dinis Gonçalves
 
-_Santos, tens de comentar aqui algo bom e algo a melhorar sobre alguma das funções que fiz_
+_Santos, tens de comentar aqui algo bom e algo a melhorar sobre alguma das funções que fiz_ (AQUI)
 
 ## 5. Registo da semana
 
 | Dia | Quem | O que fez | O que bloqueou e como se resolveu |
 |---|---|---|---|
-| Dia 1 | Dinis | Criação do Repositório, Instalação das Ferramentas, Estilização inicial e organização | |
-| Dia 1 | Afonso | Página Principal, Bases, Imagens e organização | |
-| Dia 2 | Dinis | Estilização, Página dos jogos, Filtros, Adição de Jogos e Criação de Jogos | |
-| Dia 2 | Afonso | Adição de jogos, Adição de Emojis, Estilização, Página 404 e Delete | |
-| Dia 3 | Dinis | Adição de jogos, melhorias nas imagens e README | |
-| Dia 3 | Afonso | Adição de jogos, Estilização e README | |
+| Dia 1 | Dinis | Criação do Repositório, Instalação das Ferramentas, Estilização inicial e organização | Nada no geral porque era apenas a estilização |
+| Dia 1 | Afonso | Página Principal, Bases, Imagens e organização | (AQUI) |
+| Dia 2 | Dinis | Estilização, Página dos jogos, Filtros, Adição de Jogos e Criação de Jogos | Na página principal o carregamento das imagens estava bloqueado porque o Vite não reconhecia diretamente os caminhos guardados no JSON, tendo sido resolvido através de um import.meta.glob() para importar e gerar os URLs das imagens automaticamente. |
+| Dia 2 | Afonso | Adição de jogos, Adição de Emojis, Estilização, Página 404 e Delete | (AQUI) |
+| Dia 3 | Dinis | Adição de jogos, melhorias nas imagens e README | Nada no geral |
+| Dia 3 | Afonso | Adição de jogos, Estilização e README | (AQUI) |
 
 
 ## Uso de IA
 
-- Dinis Gonçalves: Usei IA para me ajudar a interpretar alguns códigos do meu colega para não destruir o código, organizar-me e para me ajudar a implementar o server.js no final, já que começamos sem server.js, começamos por apenas utilizar as ferramentas do VITE. Também no final pedi ajuda na estilização dos botões e filtros. Também para correção de um bug que estava a acontecer nos filtros.
+- Dinis Gonçalves: Usei IA para me ajudar a interpretar alguns códigos do meu colega para não destruir o código, organizar-me e para me ajudar a implementar o server.js no final, já que começamos sem server.js, começamos por apenas utilizar as ferramentas do VITE. Também no final pedi ajuda na estilização dos botões e filtros. Também para correção de um bug que estava a acontecer nos filtros e para a estrutura do readme para deixar bonito.
 
-- Afonso Santos: Diz onde usaste IA
+- Afonso Santos: Diz onde usaste IA (AQUI)
