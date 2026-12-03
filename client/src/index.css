@@ -144,3 +144,94 @@ li:hover {
   color: white;
   text-shadow: 2px 2px 5px black;
 }
+
+button {
+  background-color: #1b2838;
+  color: white;
+  border: 1px solid #2a475e;
+  border-radius: 6px;
+  padding: 12px 40px;
+  font-family: inherit;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+button:hover {
+  background-color: #2a475e;
+  transform: translateY(-2px);
+}
+
+button:active {
+  transform: translateY(0);
+}
+
+.filtrar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 20px;
+  background-color: #1b2838;
+  padding: 20px;
+  border-radius: 8px;
+  border: 1px solid #2a475e;
+  margin: 30px auto;
+}
+
+.filtrar label {
+  color: white;
+  font-size: 16px;
+}
+
+.filtrar select {
+  background-color: #171a21;
+  color: white;
+  border: 1px solid #2a475e;
+  border-radius: 5px;
+  padding: 10px;
+  font-family: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.filtrar select:focus {
+  outline: 2px solid #66c0f4;
+}
+
+.filtrar input[type="checkbox"] {
+  accent-color: #66c0f4;
+  cursor: pointer;
+  width: 16px;
+  height: 16px;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 500px;
+  margin: 30px auto;
+}
+
+form label {
+  color: white;
+}
+
+form input {
+  background-color: #171a21;
+  color: white;
+  border: 1px solid #2a475e;
+  border-radius: 5px;
+  padding: 12px;
+  font-family: inherit;
+  font-size: 15px;
+}
+
+form input:focus {
+  outline: 2px solid #66c0f4;
+}
+
+form button {
+  margin-top: 15px;
+}

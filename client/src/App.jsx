@@ -68,76 +68,76 @@ function CriarJogo() {
   return (
     <main>
       <div>
-      <h1>Criar jogo</h1>
+        <h1>Criar jogo</h1>
 
-      <form onSubmit={criarJogo}>
-        <label>Nome:</label>
-        <input
-          type="text"
-          value={nome}
-          onChange={(event) => setNome(event.target.value)}
-          required
-        />
+        <form onSubmit={criarJogo}>
+          <label>Nome:</label>
+          <input
+            type="text"
+            value={nome}
+            onChange={(event) => setNome(event.target.value)}
+            required
+          />
 
-        <label>Tipo:</label>
-        <input
-          type="text"
-          value={tipo}
-          onChange={(event) => setTipo(event.target.value)}
-          required
-        />
+          <label>Tipo:</label>
+          <input
+            type="text"
+            value={tipo}
+            onChange={(event) => setTipo(event.target.value)}
+            required
+          />
 
-        <label>Preço (€):</label>
-        <input
-          type="number"
-          min="0"
-          step="0.01"
-          value={preco}
-          onChange={(event) => setPreco(event.target.value)}
-          required
-        />
+          <label>Preço (€):</label>
+          <input
+            type="number"
+            min="0"
+            step="0.01"
+            value={preco}
+            onChange={(event) => setPreco(event.target.value)}
+            required
+          />
 
-        <label>Avaliação:</label>
-        <input
-          type="number"
-          min="0"
-          max="100"
-          value={avaliacao}
-          onChange={(event) => setAvaliacao(event.target.value)}
-          required
-        />
+          <label>Avaliação:</label>
+          <input
+            type="number"
+            min="0"
+            max="100"
+            value={avaliacao}
+            onChange={(event) => setAvaliacao(event.target.value)}
+            required
+          />
 
-        <label>URL:</label>
-        <input
-          type="text"
-          value={url}
-          onChange={(event) => setUrl(event.target.value)}
-          required
-        />
+          <label>URL:</label>
+          <input
+            type="text"
+            value={url}
+            onChange={(event) => setUrl(event.target.value)}
+            required
+          />
 
-        <label>Imagem:</label>
-        <input
-          type="text"
-          value={imagem}
-          onChange={(event) => setImagem(event.target.value)}
-          required
-        />
+          <label>Imagem:</label>
+          <input
+            type="text"
+            value={imagem}
+            onChange={(event) => setImagem(event.target.value)}
+            required
+          />
 
-        <label>Banner:</label>
-        <input
-          type="text"
-          value={banner}
-          onChange={(event) => setBanner(event.target.value)}
-          required
-        />
+          <label>Banner:</label>
+          <input
+            type="text"
+            value={banner}
+            onChange={(event) => setBanner(event.target.value)}
+            required
+          />
 
-        <button type="submit">Criar jogo</button>
-      </form>
+          <button type="submit">Criar jogo</button>
+          <button onClick={() => navigate('/')}>Voltar à loja</button>
+        </form>
 
-      <button onClick={() => navigate('/')}>Voltar à loja</button>
       </div>
     </main>
-    
+
   )
 }
 
@@ -155,6 +155,10 @@ function PaginaJogo() {
         <h1>{jogo.name}</h1>
         <h2>{jogo.type}</h2>
         <h3>{jogo.preco}€ | avaliação {jogo.avaliacao}</h3>
+        <br></br><br></br><br></br>
+        <Link to="/">
+          <button type="button">Voltar à loja</button>
+        </Link>
       </div>
     </main>
   )
@@ -229,10 +233,10 @@ function Loja() {
         <h2>Umá loja di qualhidadi</h2>
       </header>
       <main>
-        <Link to="/criar-jogo">
-          <button>Criar jogo</button>
-        </Link>
         <div className="filtrar">
+          <Link to="/criar-jogo">
+            <button>Criar jogo</button>
+          </Link>
           <label htmlFor="filtrar">Ordenar por:</label>
           <select
             id="filtrar"
@@ -286,7 +290,7 @@ function Loja() {
             />
           ))}
         </ul>
-        
+
       </main>
     </>
   )
