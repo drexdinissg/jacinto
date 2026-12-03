@@ -189,4 +189,35 @@
     "banner": "./assets/banners/ds3-b.png",
     "lixo": "./assets/lixo.png"
   }
+  ,
+  {
+    "name": "Dark Souls II",
+    "url": "dark-souls-ii",
+    "type": "souls-like",
+    "avaliacao": "93%",
+    "preco": 39.99,
+    "imagem": "./assets/ds2.png",
+    "banner": "./assets/banners/ds2-b.png",
+    "lixo": "./assets/lixo.png"
+  },
+  {
+    "name": "Dark Souls",
+    "url": "dark-souls",
+    "type": "souls-like",
+    "avaliacao": "96%",
+    "preco": 39.99,
+    "imagem": "./assets/ds1.png",
+    "banner": "./assets/banners/ds1-b.png",
+    "lixo": "./assets/lixo.png"
+  },
+  {
+    "name": "Total War: WARHAMMER III",
+    "url": "total-war-warhammer-iii",
+    "type": "Estratégia",
+    "avaliacao": "72%",
+    "preco": 59.99,
+    "imagem": "./assets/tw-wh3.png",
+    "banner": "./assets/banners/tw-wh3-b.png",
+    "lixo": "./assets/lixo.png"
+  }
 ]

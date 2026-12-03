@@ -102,12 +102,11 @@ li:hover {
   position: absolute;
   right: 12px;
   bottom: 12px;
-  width: 36px;
-  height: 36px;
-  padding: 6px;
+  width: 30px;
+  height: 30px;
+  border-radius: 100%;
+  padding: 0px;
   border: 0;
-  border-radius: 6px;
-  background: #8b1e1e;
   cursor: pointer;
 }
 
